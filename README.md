@@ -11,13 +11,14 @@ An Android music player project inspired by the interaction design of Windows Mo
 - Language: Java
 - Build environment: GitHub Actions
 
-## Build
+## Build and release
 
 The repository uses GitHub Actions to build the app on GitHub-hosted runners. No local Android SDK or terminal is required.
 
 - Push to `main`: builds a debug APK and stores it as a workflow artifact.
 - Actions > Android Build > Run workflow: manually starts a build.
-- Push a version tag such as `v0.1.0`: builds the app and attaches the debug APK to a GitHub Release.
+- After a successful build, the workflow reads `versionName` from `app/build.gradle.kts`, creates the matching `v<versionName>` tag, creates a GitHub Release, and attaches the debug APK.
+- If that version tag already exists, the workflow keeps the build artifact but skips creating another Release. Increase `versionName` before publishing the next release.
 
 The initial Release workflow publishes a debug-signed APK for testing. A separately signed production APK will require a release signing configuration before public distribution.
 
